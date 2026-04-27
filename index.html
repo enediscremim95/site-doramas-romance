@@ -543,12 +543,74 @@
 
     .btn-comprar { animation: pulse 2s ease-in-out infinite; }
 
+    /* ====== TABLET ====== */
+    @media (max-width: 768px) {
+      .passos { flex-direction: column; align-items: center; }
+      .passo { max-width: 100%; width: 100%; }
+      .depoi-grid { flex-direction: column; align-items: center; }
+      .depoi-card { max-width: 100%; width: 100%; }
+      .numeros { gap: 8px; }
+      .num-item { min-width: 110px; }
+      .oferta { padding: 50px 16px; }
+    }
+
     /* ====== MOBILE ====== */
     @media (max-width: 480px) {
-      .numeros { gap: 8px; }
-      .num-item { min-width: 100px; padding: 12px 10px; }
-      .card-oferta { padding: 32px 20px; }
-      .preco-por { font-size: 40px; }
+      /* Hero */
+      .hero { padding: 40px 16px 0; }
+      .hero h1 { font-size: 26px; }
+      .hero-sub { font-size: 15px; }
+      .hero-badge { font-size: 12px; padding: 5px 14px; }
+
+      /* Botão hero largura total */
+      .btn-hero {
+        width: 100%;
+        justify-content: center;
+        font-size: 16px;
+        padding: 16px 20px;
+      }
+
+      /* Números */
+      .numeros { gap: 6px; padding: 20px 12px; }
+      .num-item { min-width: 80px; padding: 12px 8px; flex: 1; }
+      .num-valor { font-size: 22px; }
+      .num-label { font-size: 10px; }
+
+      /* Seções */
+      .gratis { padding: 40px 16px; }
+      .como { padding: 40px 16px; }
+      .oferta { padding: 40px 16px; }
+      .depoi { padding: 40px 16px; }
+      .faq { padding: 40px 16px; }
+      .cta-final { padding: 50px 16px; }
+
+      /* Lista grátis */
+      .lista-gratis li { font-size: 14px; padding: 14px 16px; }
+
+      /* Card oferta */
+      .card-oferta { padding: 28px 18px; }
+      .card-oferta::before { font-size: 9px; right: -36px; padding: 4px 48px; }
+      .preco-por { font-size: 38px; }
+
+      /* Botão comprar largura total */
+      .btn-comprar { font-size: 16px; padding: 16px 20px; }
+
+      /* Depoimentos */
+      .depoi-card { min-width: 100%; }
+
+      /* FAQ */
+      .faq-pergunta { font-size: 14px; }
+
+      /* CTA final */
+      .cta-final h2 { font-size: 22px; }
+    }
+
+    /* ====== MOBILE PEQUENO ====== */
+    @media (max-width: 360px) {
+      .hero h1 { font-size: 22px; }
+      .num-item { padding: 10px 6px; }
+      .num-valor { font-size: 18px; }
+      .card-oferta { padding: 24px 14px; }
     }
   </style>
 </head>
