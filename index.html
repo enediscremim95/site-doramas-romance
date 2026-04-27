@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doramas de Romance — Grátis no WhatsApp</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --rosa: #e91e8c;
+      --rosa-claro: #ff6bb5;
+      --rosa-bg: #fff0f7;
+      --roxo: #9b1fc1;
+      --dourado: #f5a623;
+      --texto: #2d1a2e;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--rosa-bg);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      background: linear-gradient(135deg, #1a0a2e 0%, #3d0a5e 40%, #7b1fa2 100%);
+      padding: 20px 20px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 40%, rgba(233,30,140,0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 60%, rgba(155,31,193,0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--rosa), var(--rosa-claro));
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 6vw, 48px);
+      font-weight: 900;
+      color: white;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #ff6bb5, #f9a8d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(15px, 3vw, 18px);
+      color: rgba(255,255,255,0.82);
+      max-width: 560px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+
+    .btn-hero {
+      display: inline-block;
+      background: linear-gradient(90deg, #25d366, #128c7e);
+      color: white;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-hero:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(37,211,102,0.5);
+    }
+
+    .hero-note {
+      color: rgba(255,255,255,0.55);
+      font-size: 13px;
+      margin-bottom: 30px;
+    }
+
+    .phone-mockup {
+      width: min(280px, 70vw);
+      margin: 0 auto;
+      display: block;
+      filter: drop-shadow(0 20px 60px rgba(233,30,140,0.4));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* ====== NUMEROS ====== */
+    .numeros {
+      background: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .num-item {
+      text-align: center;
+      padding: 16px 24px;
+      background: var(--rosa-bg);
+      border-radius: 16px;
+      min-width: 120px;
+      flex: 1;
+      max-width: 180px;
+    }
+
+    .num-valor {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--rosa);
+      display: block;
+    }
+
+    .num-label {
+      font-size: 12px;
+      color: #888;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ====== SECAO GRATIS ====== */
+    .gratis {
+      padding: 60px 20px;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .secao-tag {
+      display: inline-block;
+      background: var(--rosa-bg);
+      color: var(--rosa);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 1.5px solid #ffc2e0;
+    }
+
+    .secao-titulo {
+      font-size: clamp(22px, 5vw, 36px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .secao-sub {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 36px;
+    }
+
+    .lista-gratis {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .lista-gratis li {
+      background: white;
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--texto);
+      border-left: 4px solid var(--rosa);
+    }
+
+    .lista-gratis li .ico {
+      font-size: 24px;
+      min-width: 32px;
+      text-align: center;
+    }
+
+    /* ====== COMO FUNCIONA ====== */
+    .como {
+      background: linear-gradient(135deg, #3d0a5e, #7b1fa2);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .como .secao-titulo, .como .secao-sub { color: white; }
+    .como .secao-sub { color: rgba(255,255,255,0.7); }
+
+    .passos {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .passo {
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 28px 20px;
+      max-width: 220px;
+      flex: 1;
+      min-width: 160px;
+      position: relative;
+      backdrop-filter: blur(10px);
+    }
+
+    .passo-num {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--rosa), var(--rosa-claro));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      color: white;
+      margin: 0 auto 14px;
+    }
+
+    .passo h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .passo p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.5;
+    }
+
+    /* ====== OFERTA VIP ====== */
+    .oferta {
+      padding: 70px 20px;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .card-oferta {
+      background: white;
+      border-radius: 28px;
+      padding: 40px 30px;
+      box-shadow: 0 20px 60px rgba(233,30,140,0.12);
+      border: 2px solid #ffc2e0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-oferta::before {
+      content: '🔥 MAIS POPULAR';
+      position: absolute;
+      top: 18px;
+      right: -30px;
+      background: var(--rosa);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 40px;
+      transform: rotate(35deg);
+      letter-spacing: 0.5px;
+    }
+
+    .preco-de {
+      font-size: 14px;
+      color: #bbb;
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+
+    .preco-por {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--rosa);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .preco-desc {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 28px;
+    }
+
+    .bonus-lista {
+      list-style: none;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .bonus-lista li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--texto);
+    }
+
+    .bonus-lista li .check {
+      color: #25d366;
+      font-size: 18px;
+      font-weight: 900;
+      min-width: 24px;
+    }
+
+    .bonus-lista li strong { font-weight: 700; }
+    .bonus-lista li span { color: #666; font-size: 13px; }
+
+    .btn-comprar {
+      display: block;
+      background: linear-gradient(90deg, var(--rosa), var(--rosa-claro));
+      color: white;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 18px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(233,30,140,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-bottom: 14px;
+    }
+
+    .btn-comprar:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(233,30,140,0.45);
+    }
+
+    .garantia-texto {
+      font-size: 13px;
+      color: #888;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ====== DEPOIMENTOS ====== */
+    .depoi {
+      background: var(--rosa-bg);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .depoi-grid {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 800px;
+      margin: 32px auto 0;
+    }
+
+    .depoi-card {
+      background: white;
+      border-radius: 18px;
+      padding: 22px 20px;
+      max-width: 280px;
+      flex: 1;
+      min-width: 220px;
+      text-align: left;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+
+    .depoi-stars { color: #f5a623; font-size: 16px; margin-bottom: 10px; }
+
+    .depoi-texto {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .depoi-nome {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--texto);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .depoi-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--rosa), var(--roxo));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ====== FAQ ====== */
+    .faq {
+      padding: 60px 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .faq-pergunta {
+      padding: 18px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--texto);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-pergunta::after {
+      content: '＋';
+      font-size: 20px;
+      color: var(--rosa);
+      font-weight: 400;
+      transition: transform 0.2s;
+    }
+
+    .faq-item.open .faq-pergunta::after { content: '－'; }
+
+    .faq-resposta {
+      padding: 0 20px;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s;
+    }
+
+    .faq-item.open .faq-resposta {
+      max-height: 200px;
+      padding: 0 20px 18px;
+    }
+
+    /* ====== CTA FINAL ====== */
+    .cta-final {
+      background: linear-gradient(135deg, #1a0a2e, #3d0a5e);
+      padding: 70px 20px;
+      text-align: center;
+    }
+
+    .cta-final h2 {
+      font-size: clamp(22px, 5vw, 38px);
+      font-weight: 900;
+      color: white;
+      margin-bottom: 14px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-final p {
+      color: rgba(255,255,255,0.7);
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: #0d0515;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+    }
+
+    /* ====== PULSE ANIMATION ====== */
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 8px 30px rgba(233,30,140,0.35); }
+      50% { box-shadow: 0 8px 50px rgba(233,30,140,0.65); }
+    }
+
+    .btn-comprar { animation: pulse 2s ease-in-out infinite; }
+
+    /* ====== MOBILE ====== */
+    @media (max-width: 480px) {
+      .numeros { gap: 8px; }
+      .num-item { min-width: 100px; padding: 12px 10px; }
+      .card-oferta { padding: 32px 20px; }
+      .preco-por { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">💕 100% gratuito para começar</div>
+  <h1>Assista <span>doramas românticos</span> dublados direto no seu WhatsApp</h1>
+  <p class="hero-sub">Sem baixar aplicativo. Sem mensalidade. Sem anúncio. Milhares de títulos no seu celular agora.</p>
+  <a href="#LINK-CHECKOUT-AQUI" class="btn-hero">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.123 1.533 5.856L0 24l6.335-1.513A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.655-.497-5.19-1.367l-.374-.214-3.762.897.952-3.67-.234-.387A9.964 9.964 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    Quero receber grátis agora
+  </a>
+  <p class="hero-note">✨ Já mais de 50.000 mulheres assistindo</p>
+  <img src="img/phone-mockup.png" alt="Doramas no WhatsApp" class="phone-mockup" onerror="this.style.display='none'" />
+</section>
+
+<!-- NUMEROS -->
+<div class="numeros">
+  <div class="num-item">
+    <span class="num-valor">+5.000</span>
+    <span class="num-label">Doramas</span>
+  </div>
+  <div class="num-item">
+    <span class="num-valor">100%</span>
+    <span class="num-label">Dublados</span>
+  </div>
+  <div class="num-item">
+    <span class="num-valor">Zero</span>
+    <span class="num-label">Anúncios</span>
+  </div>
+  <div class="num-item">
+    <span class="num-valor">24h</span>
+    <span class="num-label">Disponível</span>
+  </div>
+</div>
+
+<!-- O QUE VOCÊ RECEBE GRÁTIS -->
+<section class="gratis">
+  <span class="secao-tag">📩 grátis pra você</span>
+  <h2 class="secao-titulo">Tudo isso sem pagar nada</h2>
+  <p class="secao-sub">É só entrar e começar a assistir. Simples assim.</p>
+  <ul class="lista-gratis">
+    <li><span class="ico">🎬</span> Doramas exclusivos selecionados a dedo</li>
+    <li><span class="ico">🎙️</span> Totalmente dublados em português</li>
+    <li><span class="ico">🚫</span> Zero anúncios, sem interrupção nenhuma</li>
+    <li><span class="ico">📱</span> Direto no WhatsApp — sem baixar nada</li>
+    <li><span class="ico">⚡</span> Novos títulos enviados toda semana</li>
+  </ul>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como">
+  <span class="secao-tag" style="background:rgba(255,255,255,0.1);color:white;border-color:rgba(255,255,255,0.2)">como funciona</span>
+  <h2 class="secao-titulo" style="margin-top:10px;margin-bottom:10px">Em 3 passos você já tá assistindo</h2>
+  <p class="secao-sub" style="margin-bottom:36px">É tão fácil que parece mágica 🪄</p>
+  <div class="passos">
+    <div class="passo">
+      <div class="passo-num">1</div>
+      <h3>Clica no botão</h3>
+      <p>Entra no WhatsApp e manda uma mensagem pra gente</p>
+    </div>
+    <div class="passo">
+      <div class="passo-num">2</div>
+      <h3>Recebe os primeiros</h3>
+      <p>Você recebe doramas grátis direto no chat</p>
+    </div>
+    <div class="passo">
+      <div class="passo-num">3</div>
+      <h3>Se apaixona</h3>
+      <p>E decide se quer ir pra um nível ainda maior 💕</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA VIP -->
+<section class="oferta" id="vip">
+  <span class="secao-tag">💎 acesso especial</span>
+  <h2 class="secao-titulo" style="margin-top:10px;margin-bottom:10px">Vai querer ainda mais?<br>A gente tem.</h2>
+  <p class="secao-sub" style="margin-bottom:32px">Uma contribuição única libera tudo isso pra sempre</p>
+
+  <div class="card-oferta">
+    <p class="preco-de">de R$ 49,90</p>
+    <p class="preco-por">R$ 19,90</p>
+    <p class="preco-desc">contribuição única • acesso imediato</p>
+
+    <ul class="bonus-lista">
+      <li>
+        <span class="check">✓</span>
+        <div>
+          <strong>Grupo VIP de Apaixonados por Doramas</strong><br>
+          <span>Compartilhe e discuta com outras fãs apaixonadas como você</span>
+        </div>
+      </li>
+      <li>
+        <span class="check">✓</span>
+        <div>
+          <strong>Novas Temporadas em Primeira Mão</strong><br>
+          <span>Receba antes de todo mundo, na hora que sair</span>
+        </div>
+      </li>
+      <li>
+        <span class="check">✓</span>
+        <div>
+          <strong>Lançamentos Exclusivos</strong><br>
+          <span>Os doramas mais aguardados do momento, só pra membros VIP</span>
+        </div>
+      </li>
+      <li>
+        <span class="check">✓</span>
+        <div>
+          <strong>Acervo Completo Ilimitado</strong><br>
+          <span>Milhares de títulos disponíveis para pedir quando quiser</span>
+        </div>
+      </li>
+    </ul>
+
+    <a href="#LINK-CHECKOUT-AQUI" class="btn-comprar">
+      💕 Quero o acesso VIP por R$ 19,90
+    </a>
+    <p class="garantia-texto">🔒 Pagamento 100% seguro &nbsp;•&nbsp; Acesso imediato</p>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoi">
+  <span class="secao-tag">💬 quem já tá dentro</span>
+  <h2 class="secao-titulo" style="margin-top:10px">Elas já estão apaixonadas</h2>
+  <div class="depoi-grid">
+    <div class="depoi-card">
+      <div class="depoi-stars">★★★★★</div>
+      <p class="depoi-texto">"Não acreditei que era de graça! Recebi 5 doramas no primeiro dia. Já sou VIP e não me arrependo nem um pouco."</p>
+      <div class="depoi-nome">
+        <div class="depoi-avatar">M</div>
+        Mariana S.
+      </div>
+    </div>
+    <div class="depoi-card">
+      <div class="depoi-stars">★★★★★</div>
+      <p class="depoi-texto">"Minha filha me mostrou e eu virei viciada. Dublado, sem propaganda, no WhatsApp mesmo. Perfeito!"</p>
+      <div class="depoi-nome">
+        <div class="depoi-avatar">R</div>
+        Regina A.
+      </div>
+    </div>
+    <div class="depoi-card">
+      <div class="depoi-stars">★★★★★</div>
+      <p class="depoi-texto">"O grupo VIP é incrível, todo dia tem alguém indicando dorama novo. Já assisti mais de 20 desde que entrei!"</p>
+      <div class="depoi-nome">
+        <div class="depoi-avatar">C</div>
+        Camila F.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <h2 class="secao-titulo" style="text-align:center;margin-bottom:28px">Perguntas frequentes</h2>
+
+  <div class="faq-item">
+    <div class="faq-pergunta" onclick="toggleFaq(this)">Precisa baixar algum aplicativo?</div>
+    <div class="faq-resposta">Não! Tudo funciona direto no WhatsApp que você já tem no celular. É só entrar e começar a receber.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-pergunta" onclick="toggleFaq(this)">Os doramas são mesmo dublados?</div>
+    <div class="faq-resposta">Sim! Todos os doramas que enviamos são dublados em português brasileiro. Sem legenda, sem esforço — é só assistir.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-pergunta" onclick="toggleFaq(this)">O que acontece depois do pagamento de R$19,90?</div>
+    <div class="faq-resposta">Você recebe acesso imediato ao Grupo VIP, novas temporadas em primeira mão, lançamentos exclusivos e todo o acervo completo.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-pergunta" onclick="toggleFaq(this)">É uma assinatura mensal?</div>
+    <div class="faq-resposta">Não! É uma contribuição única de R$19,90. Você paga uma vez e fica com acesso para sempre.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-pergunta" onclick="toggleFaq(this)">Quantos doramas posso assistir?</div>
+    <div class="faq-resposta">Temos milhares de títulos disponíveis. Você pode pedir quantos quiser e recebe direto no WhatsApp.</div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2>Pronta para se apaixonar pelos melhores doramas? 💕</h2>
+  <p>Começa de graça. Sem risco. Sem burocracia.</p>
+  <a href="#LINK-CHECKOUT-AQUI" class="btn-hero" style="animation:pulse 2s ease-in-out infinite">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.123 1.533 5.856L0 24l6.335-1.513A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.655-.497-5.19-1.367l-.374-.214-3.762.897.952-3.67-.234-.387A9.964 9.964 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    Começar agora — É grátis!
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Doramas de Romance • Todos os direitos reservados</p>
+</footer>
+
+<script>
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    item.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
